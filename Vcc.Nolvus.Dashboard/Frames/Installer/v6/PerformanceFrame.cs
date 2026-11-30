@@ -313,7 +313,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             }
             else
             {
-                if (NolvusMessageBox.ShowConfirmation("Confirmation", "Remember, running the list without the right hardware requirement for the variant you choose can make the game unstable. Are you sure you want to continue?") == DialogResult.Yes)
+                if (NolvusMessageBox.ShowConfirmation("Confirmation", "Remember, running the list without the right hardware requirement for the variant you choose can make the game unstable.\n\nVariant can be changed after installation but it will require to create a new game.\n\nAre you sure you want to continue?") == DialogResult.Yes)
                 {                    
                     ServiceSingleton.Dashboard.LoadFrameAsync<v6.OptionsFrame>();                    
                 }                
