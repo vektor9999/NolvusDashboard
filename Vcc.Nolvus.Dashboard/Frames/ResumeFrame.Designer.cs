@@ -43,7 +43,7 @@
             this.label20 = new System.Windows.Forms.Label();
             this.BtnCancel = new Vcc.Nolvus.Components.Controls.FlatButton();
             this.label5 = new System.Windows.Forms.Label();
-            this.Resume = new Vcc.Nolvus.Components.Controls.FlatButton();
+            this.BtnResume = new Vcc.Nolvus.Components.Controls.FlatButton();
             this.label4 = new System.Windows.Forms.Label();
             this.LblStepText = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
@@ -71,6 +71,8 @@
             // 
             // panel3
             // 
+            this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel3.Controls.Add(this.label2);
             this.panel3.Controls.Add(this.RdBtnNoThreshold);
@@ -192,7 +194,7 @@
             this.panel1.Controls.Add(this.label20);
             this.panel1.Controls.Add(this.BtnCancel);
             this.panel1.Controls.Add(this.label5);
-            this.panel1.Controls.Add(this.Resume);
+            this.panel1.Controls.Add(this.BtnResume);
             this.panel1.Controls.Add(this.label4);
             this.panel1.Location = new System.Drawing.Point(720, 30);
             this.panel1.Name = "panel1";
@@ -236,21 +238,21 @@
             this.label5.TabIndex = 2;
             this.label5.Text = "A previous instance installation has not been completed.";
             // 
-            // Resume
+            // BtnResume
             // 
-            this.Resume.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.Resume.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
-            this.Resume.BorderColor = System.Drawing.Color.Gray;
-            this.Resume.ForeColor = System.Drawing.Color.White;
-            this.Resume.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
-            this.Resume.Location = new System.Drawing.Point(242, 587);
-            this.Resume.Name = "Resume";
-            this.Resume.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
-            this.Resume.Size = new System.Drawing.Size(88, 40);
-            this.Resume.TabIndex = 1;
-            this.Resume.Text = "Resume";
-            this.Resume.UseVisualStyleBackColor = false;
-            this.Resume.Click += new System.EventHandler(this.Resume_Click);
+            this.BtnResume.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.BtnResume.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnResume.BorderColor = System.Drawing.Color.Gray;
+            this.BtnResume.ForeColor = System.Drawing.Color.White;
+            this.BtnResume.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
+            this.BtnResume.Location = new System.Drawing.Point(242, 587);
+            this.BtnResume.Name = "BtnResume";
+            this.BtnResume.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
+            this.BtnResume.Size = new System.Drawing.Size(88, 40);
+            this.BtnResume.TabIndex = 1;
+            this.BtnResume.Text = "Resume";
+            this.BtnResume.UseVisualStyleBackColor = false;
+            this.BtnResume.Click += new System.EventHandler(this.BtnResume_Click);
             // 
             // label4
             // 
@@ -304,7 +306,7 @@
         private System.Windows.Forms.Label label1;
         private Syncfusion.WinForms.ListView.SfComboBox DrpDwnLstInstances;
         private System.Windows.Forms.Panel panel1;
-        private Components.Controls.FlatButton Resume;
+        private Components.Controls.FlatButton BtnResume;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label LblStepText;
         private System.Windows.Forms.Label label5;

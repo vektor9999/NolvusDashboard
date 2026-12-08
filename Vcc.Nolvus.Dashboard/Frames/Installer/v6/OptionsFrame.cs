@@ -84,6 +84,18 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             TglBtnController.InactiveState.ForeColor = Color.FromArgb(80, 80, 80);
             TglBtnController.InactiveState.HoverColor = Color.White;
 
+            TglBtnWeaponTrails.ActiveState.Text = "ON";
+            TglBtnWeaponTrails.ActiveState.BackColor = Color.Orange;
+            TglBtnWeaponTrails.ActiveState.BorderColor = Color.Orange;
+            TglBtnWeaponTrails.ActiveState.ForeColor = Color.White;
+            TglBtnWeaponTrails.ActiveState.HoverColor = Color.Orange;
+
+            TglBtnWeaponTrails.InactiveState.Text = "OFF";
+            TglBtnWeaponTrails.InactiveState.BackColor = Color.White;
+            TglBtnWeaponTrails.InactiveState.BorderColor = Color.FromArgb(150, 150, 150);
+            TglBtnWeaponTrails.InactiveState.ForeColor = Color.FromArgb(80, 80, 80);
+            TglBtnWeaponTrails.InactiveState.HoverColor = Color.White;
+
             #endregion
         }
 
@@ -112,15 +124,16 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             TglBtnLeveling.ToggleState = ToggleButtonState.Inactive;
             TglBtnGore.ToggleState = ToggleButtonState.Inactive;
             TglBtnController.ToggleState = ToggleButtonState.Inactive;
+            TglBtnWeaponTrails.ToggleState = ToggleButtonState.Inactive;
 
             TglBtnLeveling.Enabled = Instance.SettingsManager.Variant != Strings.GO;
             TglBtnGore.Enabled = Instance.SettingsManager.Variant != Strings.GO;
-            TglBtnController.Enabled = Instance.SettingsManager.Variant != Strings.GO;
+            TglBtnController.Enabled = Instance.SettingsManager.Variant != Strings.GO;            
 
             LblALNotUsed.Visible = Instance.SettingsManager.Variant == Strings.GO;
             LblCANotUsed.Visible = Instance.SettingsManager.Variant == Strings.GO;
             LblGoreNotUsed.Visible = Instance.SettingsManager.Variant == Strings.GO;
-            LblCSNotUsed.Visible = Instance.SettingsManager.Variant == Strings.GO;
+            LblCSNotUsed.Visible = Instance.SettingsManager.Variant == Strings.GO;            
 
             DrpDwnLstCombatAnims.Enabled = Instance.SettingsManager.Variant != Strings.GO;
 
@@ -159,7 +172,12 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
                 var GOCombatAnims = new List<string>();
                 GOCombatAnims.Add("Not used");
                 DrpDwnLstCombatAnims.DataSource = GOCombatAnims;
-                DrpDwnLstCombatAnims.SelectedIndex = 0;
+                DrpDwnLstCombatAnims.SelectedIndex = 0;                
+            }
+
+            if (Instance.OptionsManager.GetOptionValue("WeaponTrail") == "TRUE")
+            {
+                TglBtnWeaponTrails.ToggleState = ToggleButtonState.Active;
             }
 
             var UIs = await ApiManager.Service.Installer.GetOptionChoices("UI", Instance.SettingsManager.Variant, Instance.Id);
@@ -247,6 +265,18 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             }
         }
 
+        private void TglBtnWeaponTrails_ToggleStateChanged(object sender, ToggleStateChangedEventArgs e)
+        {
+            if (e.ToggleState == ToggleButtonState.Active)
+            {
+                ServiceSingleton.Instances.WorkingInstance.OptionsManager.GetOption("WeaponTrail").Value = "TRUE";
+            }
+            else
+            {
+                ServiceSingleton.Instances.WorkingInstance.OptionsManager.GetOption("WeaponTrail").Value = "FALSE";
+            }
+        }
+
         private void DrpDwnLstUI_SelectedIndexChanged(object sender, EventArgs e)
         {
             ServiceSingleton.Instances.WorkingInstance.OptionsManager.GetOption("UI").Value = (DrpDwnLstUI.SelectedItem as INolvusOptionChoiceDTO).Value;
@@ -271,5 +301,6 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
         {
             System.Diagnostics.Process.Start("https://www.nolvus.net/guide/awake/appendix/player-guide/keybinds/controller");
         }
+        
     }
 }

@@ -62,7 +62,6 @@ namespace Vcc.Nolvus.Services.Options
                         return x;
                     });
                     
-
                     var ModsToUpdate = ModsToInstall
                             .Concat(ModsToRemove)
                             .Concat(ModsToInstallFromKey.Where(x => !ModsToRemove.Any(r => r.Name == x.Name && r.Action == ElementAction.Remove)))

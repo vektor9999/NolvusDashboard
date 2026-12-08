@@ -92,27 +92,6 @@ namespace Vcc.Nolvus.Dashboard.Frames
             }
         }
 
-        private void Resume_Click(object sender, EventArgs e)
-        {
-            if (RdBtnOneError.Checked)
-            {
-                ServiceSingleton.Settings.StoreIniValue("Process", "ErrorsThreshold", "1");
-            }
-            else if (RdBtnNoThreshold.Checked)
-            {
-                ServiceSingleton.Settings.StoreIniValue("Process", "ErrorsThreshold", "0");
-            }
-            else
-            {
-                if (ServiceSingleton.Settings.ErrorsThreshold == 1 || ServiceSingleton.Settings.ErrorsThreshold == 0)
-                {
-                    ServiceSingleton.Settings.StoreIniValue("Process", "ErrorsThreshold", "50");
-                }
-            }
-
-            ServiceSingleton.Dashboard.LoadFrameAsync<PackageFrame>(); 
-        }
-
         private void DrpDwnLstDownLoc_SelectedIndexChanged(object sender, EventArgs e)
         {
             var Instance = DrpDwnLstInstances.SelectedItem as INolvusInstance;
@@ -138,6 +117,27 @@ namespace Vcc.Nolvus.Dashboard.Frames
                         }
                     ));               
             }
+        }
+
+        private void BtnResume_Click(object sender, EventArgs e)
+        {
+            if (RdBtnOneError.Checked)
+            {
+                ServiceSingleton.Settings.StoreIniValue("Process", "ErrorsThreshold", "1");
+            }
+            else if (RdBtnNoThreshold.Checked)
+            {
+                ServiceSingleton.Settings.StoreIniValue("Process", "ErrorsThreshold", "0");
+            }
+            else
+            {
+                if (ServiceSingleton.Settings.ErrorsThreshold == 1 || ServiceSingleton.Settings.ErrorsThreshold == 0)
+                {
+                    ServiceSingleton.Settings.StoreIniValue("Process", "ErrorsThreshold", "50");
+                }
+            }
+
+            ServiceSingleton.Dashboard.LoadFrameAsync<PackageFrame>();
         }
     }
 }
